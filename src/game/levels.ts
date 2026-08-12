@@ -1,0 +1,138 @@
+import type { Level } from './types';
+
+/**
+ * All levels are machine-generated and BFS-verified solvable.
+ * `optimalMoves` is the true shortest solution length, used for star rating.
+ */
+export const LEVELS: Level[] = [
+  {
+    id: 1,
+    gridW: 5,
+    gridH: 6,
+    optimalMoves: 3,
+    cars: [{ color: 'blue', r: 3, c: 3 }, { color: 'green', r: 2, c: 2 }],
+    slots: [{ color: 'blue', r: 2, c: 3 }, { color: 'green', r: 3, c: 0 }],
+    obstacles: [],
+  },
+  {
+    id: 2,
+    gridW: 5,
+    gridH: 6,
+    optimalMoves: 4,
+    cars: [{ color: 'blue', r: 4, c: 4 }, { color: 'green', r: 2, c: 3 }],
+    slots: [{ color: 'blue', r: 5, c: 1 }, { color: 'green', r: 5, c: 4 }],
+    obstacles: [{ type: 'truck', r: 0, c: 2 }],
+  },
+  {
+    id: 3,
+    gridW: 5,
+    gridH: 6,
+    optimalMoves: 6,
+    cars: [{ color: 'blue', r: 0, c: 1 }, { color: 'green', r: 1, c: 2 }, { color: 'red', r: 0, c: 0 }],
+    slots: [{ color: 'blue', r: 4, c: 2 }, { color: 'green', r: 5, c: 0 }, { color: 'red', r: 3, c: 0 }],
+    obstacles: [{ type: 'pole', r: 5, c: 4 }],
+  },
+  {
+    id: 4,
+    gridW: 5,
+    gridH: 6,
+    optimalMoves: 6,
+    cars: [{ color: 'blue', r: 2, c: 0 }, { color: 'green', r: 4, c: 3 }, { color: 'red', r: 0, c: 4 }],
+    slots: [{ color: 'blue', r: 5, c: 2 }, { color: 'green', r: 0, c: 1 }, { color: 'red', r: 3, c: 4 }],
+    obstacles: [{ type: 'pole', r: 3, c: 3 }, { type: 'truck', r: 1, c: 2 }],
+  },
+  {
+    id: 5,
+    gridW: 5,
+    gridH: 7,
+    optimalMoves: 8,
+    cars: [{ color: 'blue', r: 5, c: 2 }, { color: 'green', r: 0, c: 2 }, { color: 'red', r: 3, c: 3 }],
+    slots: [{ color: 'blue', r: 4, c: 0 }, { color: 'green', r: 5, c: 4 }, { color: 'red', r: 0, c: 0 }],
+    obstacles: [{ type: 'truck', r: 3, c: 4 }, { type: 'barrier', r: 5, c: 0 }, { type: 'barrier', r: 5, c: 3 }],
+  },
+  {
+    id: 6,
+    gridW: 5,
+    gridH: 7,
+    optimalMoves: 6,
+    cars: [{ color: 'blue', r: 1, c: 1 }, { color: 'green', r: 5, c: 2 }, { color: 'red', r: 4, c: 2 }, { color: 'yellow', r: 3, c: 4 }],
+    slots: [{ color: 'blue', r: 2, c: 0 }, { color: 'green', r: 1, c: 4 }, { color: 'red', r: 0, c: 2 }, { color: 'yellow', r: 0, c: 4 }],
+    obstacles: [{ type: 'tree', r: 5, c: 3 }, { type: 'barrier', r: 6, c: 1 }],
+  },
+  {
+    id: 7,
+    gridW: 5,
+    gridH: 7,
+    optimalMoves: 8,
+    cars: [{ color: 'blue', r: 2, c: 3 }, { color: 'green', r: 0, c: 4 }, { color: 'red', r: 5, c: 0 }, { color: 'yellow', r: 3, c: 2 }],
+    slots: [{ color: 'blue', r: 2, c: 0 }, { color: 'green', r: 2, c: 4 }, { color: 'red', r: 0, c: 3 }, { color: 'yellow', r: 0, c: 0 }],
+    obstacles: [{ type: 'barrier', r: 0, c: 1 }, { type: 'pole', r: 6, c: 0 }, { type: 'pole', r: 6, c: 3 }],
+  },
+  {
+    id: 8,
+    gridW: 6,
+    gridH: 7,
+    optimalMoves: 9,
+    cars: [{ color: 'blue', r: 1, c: 3 }, { color: 'green', r: 4, c: 0 }, { color: 'red', r: 5, c: 4 }, { color: 'yellow', r: 6, c: 4 }],
+    slots: [{ color: 'blue', r: 0, c: 4 }, { color: 'green', r: 6, c: 1 }, { color: 'red', r: 3, c: 0 }, { color: 'yellow', r: 4, c: 1 }],
+    obstacles: [{ type: 'tree', r: 6, c: 0 }, { type: 'pole', r: 0, c: 0 }, { type: 'truck', r: 1, c: 0 }],
+  },
+  {
+    id: 9,
+    gridW: 6,
+    gridH: 7,
+    optimalMoves: 9,
+    cars: [{ color: 'blue', r: 6, c: 4 }, { color: 'green', r: 4, c: 0 }, { color: 'red', r: 6, c: 2 }, { color: 'yellow', r: 2, c: 0 }],
+    slots: [{ color: 'blue', r: 2, c: 5 }, { color: 'green', r: 1, c: 0 }, { color: 'red', r: 4, c: 5 }, { color: 'yellow', r: 6, c: 5 }],
+    obstacles: [{ type: 'tree', r: 2, c: 3 }, { type: 'barrier', r: 0, c: 0 }, { type: 'pole', r: 5, c: 4 }, { type: 'barrier', r: 4, c: 2 }],
+  },
+  {
+    id: 10,
+    gridW: 6,
+    gridH: 7,
+    optimalMoves: 8,
+    cars: [{ color: 'blue', r: 1, c: 5 }, { color: 'green', r: 1, c: 2 }, { color: 'red', r: 2, c: 4 }, { color: 'yellow', r: 6, c: 3 }, { color: 'purple', r: 5, c: 3 }],
+    slots: [{ color: 'blue', r: 0, c: 1 }, { color: 'green', r: 0, c: 2 }, { color: 'red', r: 6, c: 5 }, { color: 'yellow', r: 4, c: 5 }, { color: 'purple', r: 5, c: 2 }],
+    obstacles: [{ type: 'truck', r: 1, c: 3 }, { type: 'pole', r: 4, c: 1 }, { type: 'pole', r: 3, c: 0 }],
+  },
+  {
+    id: 11,
+    gridW: 6,
+    gridH: 7,
+    optimalMoves: 8,
+    cars: [{ color: 'blue', r: 3, c: 5 }, { color: 'green', r: 1, c: 4 }, { color: 'red', r: 5, c: 2 }, { color: 'yellow', r: 6, c: 3 }, { color: 'purple', r: 3, c: 3 }],
+    slots: [{ color: 'blue', r: 6, c: 0 }, { color: 'green', r: 3, c: 4 }, { color: 'red', r: 1, c: 2 }, { color: 'yellow', r: 6, c: 4 }, { color: 'purple', r: 6, c: 1 }],
+    obstacles: [{ type: 'truck', r: 2, c: 5 }, { type: 'pole', r: 4, c: 1 }, { type: 'truck', r: 5, c: 3 }, { type: 'pole', r: 0, c: 3 }],
+  },
+  {
+    id: 12,
+    gridW: 6,
+    gridH: 8,
+    optimalMoves: 10,
+    cars: [{ color: 'blue', r: 6, c: 4 }, { color: 'green', r: 0, c: 1 }, { color: 'red', r: 1, c: 0 }, { color: 'yellow', r: 6, c: 0 }, { color: 'purple', r: 1, c: 2 }],
+    slots: [{ color: 'blue', r: 4, c: 0 }, { color: 'green', r: 0, c: 4 }, { color: 'red', r: 2, c: 0 }, { color: 'yellow', r: 1, c: 5 }, { color: 'purple', r: 0, c: 5 }],
+    obstacles: [{ type: 'tree', r: 2, c: 1 }, { type: 'tree', r: 1, c: 1 }, { type: 'barrier', r: 3, c: 1 }, { type: 'pole', r: 6, c: 5 }],
+  },
+  {
+    id: 13,
+    gridW: 6,
+    gridH: 8,
+    optimalMoves: 9,
+    cars: [{ color: 'blue', r: 5, c: 2 }, { color: 'green', r: 7, c: 0 }, { color: 'red', r: 3, c: 2 }, { color: 'yellow', r: 6, c: 0 }, { color: 'purple', r: 5, c: 3 }],
+    slots: [{ color: 'blue', r: 6, c: 2 }, { color: 'green', r: 1, c: 4 }, { color: 'red', r: 0, c: 5 }, { color: 'yellow', r: 3, c: 0 }, { color: 'purple', r: 1, c: 2 }],
+    obstacles: [{ type: 'barrier', r: 3, c: 3 }, { type: 'pole', r: 7, c: 5 }, { type: 'tree', r: 3, c: 1 }, { type: 'barrier', r: 2, c: 0 }, { type: 'tree', r: 4, c: 2 }],
+  },
+  {
+    id: 14,
+    gridW: 6,
+    gridH: 8,
+    optimalMoves: 10,
+    cars: [{ color: 'blue', r: 1, c: 0 }, { color: 'green', r: 2, c: 2 }, { color: 'red', r: 5, c: 5 }, { color: 'yellow', r: 6, c: 1 }, { color: 'purple', r: 7, c: 1 }],
+    slots: [{ color: 'blue', r: 4, c: 0 }, { color: 'green', r: 6, c: 2 }, { color: 'red', r: 3, c: 3 }, { color: 'yellow', r: 5, c: 0 }, { color: 'purple', r: 5, c: 3 }],
+    obstacles: [{ type: 'tree', r: 4, c: 1 }, { type: 'truck', r: 5, c: 4 }, { type: 'truck', r: 7, c: 0 }, { type: 'pole', r: 0, c: 0 }, { type: 'truck', r: 6, c: 5 }, { type: 'tree', r: 3, c: 5 }],
+  },
+];
+
+export function getLevel(id: number): Level {
+  return LEVELS.find(l => l.id === id) ?? LEVELS[0];
+}

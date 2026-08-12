@@ -11,6 +11,13 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		50A4D1000000000000000101 /* tap.wav in Resources */ = {isa = PBXBuildFile; fileRef = 50A4D1000000000000000001 /* tap.wav */; };
+		50A4D1000000000000000102 /* slide.wav in Resources */ = {isa = PBXBuildFile; fileRef = 50A4D1000000000000000002 /* slide.wav */; };
+		50A4D1000000000000000103 /* park.wav in Resources */ = {isa = PBXBuildFile; fileRef = 50A4D1000000000000000003 /* park.wav */; };
+		50A4D1000000000000000104 /* win.wav in Resources */ = {isa = PBXBuildFile; fileRef = 50A4D1000000000000000004 /* win.wav */; };
+		50A4D1000000000000000105 /* lose.wav in Resources */ = {isa = PBXBuildFile; fileRef = 50A4D1000000000000000005 /* lose.wav */; };
+		50A4D1000000000000000106 /* coin.wav in Resources */ = {isa = PBXBuildFile; fileRef = 50A4D1000000000000000006 /* coin.wav */; };
+		50A4D1000000000000000107 /* hint.wav in Resources */ = {isa = PBXBuildFile; fileRef = 50A4D1000000000000000007 /* hint.wav */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,6 +31,13 @@
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = parkingmaster/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = parkingmaster/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		50A4D1000000000000000001 /* tap.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = tap.wav; path = sounds/tap.wav; sourceTree = "<group>"; };
+		50A4D1000000000000000002 /* slide.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = slide.wav; path = sounds/slide.wav; sourceTree = "<group>"; };
+		50A4D1000000000000000003 /* park.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = park.wav; path = sounds/park.wav; sourceTree = "<group>"; };
+		50A4D1000000000000000004 /* win.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = win.wav; path = sounds/win.wav; sourceTree = "<group>"; };
+		50A4D1000000000000000005 /* lose.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = lose.wav; path = sounds/lose.wav; sourceTree = "<group>"; };
+		50A4D1000000000000000006 /* coin.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = coin.wav; path = sounds/coin.wav; sourceTree = "<group>"; };
+		50A4D1000000000000000007 /* hint.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = hint.wav; path = sounds/hint.wav; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -70,6 +84,7 @@
 			isa = PBXGroup;
 			children = (
 				13B07FAE1A68108700A75B9A /* parkingmaster */,
+				50A4D1000000000000000200 /* sounds */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
@@ -79,6 +94,20 @@
 			sourceTree = "<group>";
 			tabWidth = 2;
 			usesTabs = 0;
+		};
+		50A4D1000000000000000200 /* sounds */ = {
+			isa = PBXGroup;
+			children = (
+				50A4D1000000000000000001 /* tap.wav */,
+				50A4D1000000000000000002 /* slide.wav */,
+				50A4D1000000000000000003 /* park.wav */,
+				50A4D1000000000000000004 /* win.wav */,
+				50A4D1000000000000000005 /* lose.wav */,
+				50A4D1000000000000000006 /* coin.wav */,
+				50A4D1000000000000000007 /* hint.wav */,
+			);
+			name = sounds;
+			sourceTree = "<group>";
 		};
 		83CBBA001A601CBA00E9B192 /* Products */ = {
 			isa = PBXGroup;
@@ -159,6 +188,13 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				50A4D1000000000000000101 /* tap.wav in Resources */,
+				50A4D1000000000000000102 /* slide.wav in Resources */,
+				50A4D1000000000000000103 /* park.wav in Resources */,
+				50A4D1000000000000000104 /* win.wav in Resources */,
+				50A4D1000000000000000105 /* lose.wav in Resources */,
+				50A4D1000000000000000106 /* coin.wav in Resources */,
+				50A4D1000000000000000107 /* hint.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
