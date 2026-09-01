@@ -14,6 +14,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
 import { useGame } from '../state/GameContext';
 import { CoinBadge, PrimaryButton } from '../components/ui';
+import BannerAdComponent from '../components/BannerAd';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
@@ -121,6 +122,8 @@ export default function HomeScreen({ navigation }: Props) {
           />
         </MenuItem>
       </View>
+
+      <BannerAdComponent />
     </View>
   );
 }

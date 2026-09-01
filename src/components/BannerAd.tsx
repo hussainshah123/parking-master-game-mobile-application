@@ -3,22 +3,23 @@ import { View, StyleSheet } from 'react-native';
 import {
   BannerAd,
   BannerAdSize,
-  TestIds,
 } from 'react-native-google-mobile-ads';
 
-const adUnitId = __DEV__
-  ? TestIds.BANNER
-  : 'ca-app-pub-9318693466829633/5534628748';
+const adUnitId = 'ca-app-pub-4687548663016677/4713149438';
 
 const BannerAdComponent = () => {
   return (
     <View style={styles.container}>
       <BannerAd
         unitId={adUnitId}
-        size={BannerAdSize.BANNER}
+        size={BannerAdSize.LARGE_ANCHORED_ADAPTIVE_BANNER}
         requestOptions={{
           requestNonPersonalizedAdsOnly: true,
         }}
+        onAdLoaded={() => console.log('[ads] banner loaded')}
+        onAdFailedToLoad={error =>
+          console.warn('[ads] banner failed to load', error)
+        }
       />
     </View>
   );

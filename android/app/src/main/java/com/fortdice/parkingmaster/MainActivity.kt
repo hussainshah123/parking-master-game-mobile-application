@@ -1,4 +1,4 @@
-package com.parkingmaster
+package com.fortdice.parkingmaster
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

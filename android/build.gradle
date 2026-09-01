@@ -19,3 +19,15 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+// play-services-ads 25.x ships Kotlin metadata 2.3, newer than this project's Kotlin.
+// Only the ads module reads those classes, so relax the check there.
+subprojects { subproject ->
+    if (subproject.name == "react-native-google-mobile-ads") {
+        subproject.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+            compilerOptions {
+                freeCompilerArgs.add("-Xskip-metadata-version-check")
+            }
+        }
+    }
+}

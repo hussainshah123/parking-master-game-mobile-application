@@ -4,8 +4,9 @@
  * @format
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { StatusBar } from 'react-native';
+import mobileAds from 'react-native-google-mobile-ads';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
@@ -19,7 +20,6 @@ import LevelSelectScreen from './src/screens/LevelSelectScreen';
 import GameScreen from './src/screens/GameScreen';
 import GarageScreen from './src/screens/GarageScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
-import BannerAdComponent from './src/components/BannerAd';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -56,12 +56,17 @@ function AppNavigator() {
         <Stack.Screen name="Garage" component={GarageScreen} />
         <Stack.Screen name="Settings" component={SettingsScreen} />
       </Stack.Navigator>
-      <BannerAdComponent />
     </NavigationContainer>
   );
 }
 
 function App() {
+  useEffect(() => {
+    mobileAds()
+      .initialize()
+      .catch(e => console.warn('[ads] initialize failed', e));
+  }, []);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>

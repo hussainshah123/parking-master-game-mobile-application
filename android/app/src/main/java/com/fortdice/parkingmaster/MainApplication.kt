@@ -1,4 +1,4 @@
-package com.parkingmaster
+package com.fortdice.parkingmaster
 
 import android.app.Application
 import com.facebook.react.PackageList
