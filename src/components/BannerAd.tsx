@@ -5,7 +5,7 @@ import {
   BannerAdSize,
 } from 'react-native-google-mobile-ads';
 
-const adUnitId = 'ca-app-pub-4687548663016677/4713149438';
+const adUnitId = 'ca-app-pub-4687548663016677/9844811717';
 
 const BannerAdComponent = () => {
   return (
